@@ -1,0 +1,49 @@
+/* Simple Sleep: support and privacy pages. Colours and sizes from design/design-system/tokens.json. */
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces.ttf'); font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('fonts/AtkinsonHyperlegibleNext.ttf'); font-display: swap; }
+
+:root {
+  --surface: #F2EADB;
+  --ink: #2B2521;
+  --ink-muted: #6B6058;
+  --accent: #A64C29;
+  --line: #D9CDBA;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #1D1A17; --ink: #EFE5D3; --ink-muted: #A99D8F; --accent: #E3936A; --line: #4A413A; }
+}
+@media (prefers-contrast: more) {
+  :root { --ink-muted: var(--ink); --line: var(--ink); }
+}
+
+html { background: var(--surface); }
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 2rem 1.25rem 4rem;
+  color: var(--ink);
+  font-family: 'Atkinson', system-ui, sans-serif;
+  font-size: 1.0625rem; /* row text, 17 */
+  line-height: 1.5;
+}
+nav { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
+nav a { font-weight: 700; color: var(--ink); text-decoration-thickness: 3px; text-underline-offset: 6px; padding: 0.6rem 0; }
+nav a[aria-current="page"] { text-decoration: none; color: var(--ink-muted); }
+.app { font-family: 'Fraunces', Georgia, serif; font-size: 1.0625rem; color: var(--ink-muted); margin: 0 0 0.25rem; }
+h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.15; margin: 0 0 1rem; } /* headline, 32 */
+.lead { margin: 0 0 2rem; }
+h2 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.3rem; line-height: 1.25;
+  margin: 2.25rem 0 0.75rem; padding-top: 0.75rem; border-top: 3px solid var(--ink);
+}
+h3 { font-size: 1.0625rem; font-weight: 700; margin: 1.5rem 0 0.25rem; }
+p, ul { margin: 0 0 0.9rem; }
+ul { padding-left: 1.25rem; }
+li { margin: 0.3rem 0; }
+.qa { border-bottom: 1.5px solid var(--line); padding-bottom: 0.75rem; }
+.qa:has(+ h2) { border-bottom: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.path { font-weight: 700; }
+.note { color: var(--ink-muted); font-size: 0.875rem; } /* notes, 14 */
+footer { margin-top: 3rem; padding-top: 0.75rem; border-top: 3px solid var(--ink); color: var(--ink-muted); font-size: 0.875rem; }
